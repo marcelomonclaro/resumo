@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcelo Fleury - Comunicador Estratégico & Catalisador de Impacto Social</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals with Teal Accent -->
+    <!-- Application Structure Plan: A single-page application with tab-based navigation ("Sobre", "Carreira", "Portfólio", "Habilidades"). This structure was chosen to allow non-linear exploration of Marcelo's diverse career. A potential employer can quickly jump to the section most relevant to them (e.g., "Portfólio") without scrolling through a long, linear document. The centerpiece is the interactive career timeline, which prevents information overload by showing details of one role at a time, making a dense history easily digestible. The user flow is: land on a compelling summary ("Sobre"), explore the career path interactively, view concrete evidence ("Portfólio"), and finally see a summary of skills. This is more engaging and user-friendly than a traditional PDF resume. -->
+    <!-- Visualization & Content Choices: 
+        - Career History -> Goal: Organize & Detail -> Method: Interactive Vertical Timeline (HTML/CSS/JS) -> Interaction: User clicks on a job title, and a content panel updates with details, description, and key achievements for that specific role. -> Justification: Transforms a long, static list into an engaging, explorable component. It respects the user's attention by revealing information on demand. -> Library/Method: Vanilla JavaScript for event handling and DOM manipulation.
+        - Skills & Languages -> Goal: Inform & Compare -> Method: Styled Horizontal Bars (HTML/Tailwind CSS) -> Interaction: Static visual representation of proficiency/expertise levels. -> Justification: More visually appealing and quicker to scan than a simple text list, breaking up text-heavy sections. -> Library/Method: HTML/Tailwind.
+        - Portfolio -> Goal: Showcase & Prove -> Method: Grid of Clickable Cards (HTML/Tailwind CSS) -> Interaction: Hover effects for visual feedback, clicking opens the corresponding link in a new tab. -> Justification: Organizes a diverse set of links into a clean, visually appealing gallery, providing context for each item. -> Library/Method: Standard HTML anchors.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f4f5; /* Zinc 100 */
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link.active {
+            color: #0d9488; /* Teal 600 */
+            border-bottom-color: #0d9488;
+        }
+        .timeline-item.active .timeline-dot {
+            background-color: #0d9488;
+            transform: scale(1.25);
+        }
+        .timeline-item.active .timeline-title {
+            color: #0d9488;
+        }
+        .portfolio-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .skill-bar-fill {
+            transition: width 0.8s ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-zinc-800">
+
+    <div class="container mx-auto max-w-5xl p-4 sm:p-6 md:p-8">
+        
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-zinc-900">Marcelo Fleury</h1>
+            <p class="mt-2 text-xl md:text-2xl text-teal-600 font-medium">Comunicador Estratégico & Catalisador de Impacto Social</p>
+            <div class="mt-4 flex justify-center space-x-4">
+                <a href="mailto:marcelofleury1@gmail.com" class="text-zinc-600 hover:text-teal-600 transition">E-mail</a>
+                <span>&bull;</span>
+                <a href="https://www.linkedin.com/in/marcelofleury/" target="_blank" class="text-zinc-600 hover:text-teal-600 transition">LinkedIn</a>
+                <span>&bull;</span>
+                <a href="https://www.instagram.com/marcelofleury/" target="_blank" class="text-zinc-600 hover:text-teal-600 transition">Instagram</a>
+                 <span>&bull;</span>
+                <a href="https://wa.me/5548988597070" target="_blank" class="text-zinc-600 hover:text-teal-600 transition">WhatsApp</a>
+            </div>
+        </header>
+
+        <nav class="mb-10 pb-2 border-b border-zinc-200">
+            <ul class="flex justify-center space-x-4 sm:space-x-8 text-lg font-medium text-zinc-600">
+                <li><a href="#" class="nav-link active" data-target="sobre">Sobre</a></li>
+                <li><a href="#" class="nav-link" data-target="carreira">Carreira</a></li>
+                <li><a href="#" class="nav-link" data-target="portfolio">Portfólio</a></li>
+                <li><a href="#" class="nav-link" data-target="habilidades">Habilidades</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="sobre" class="content-section active">
+                <h2 class="text-3xl font-bold text-zinc-900 mb-4">Sobre Mim</h2>
+                <div class="space-y-4 text-lg text-zinc-700 leading-relaxed">
+                    <p>Com mais de 20 anos de experiência em jornalismo e comunicação estratégica, construí uma carreira sólida liderando equipes, gerenciando projetos complexos e desenvolvendo estratégias de conteúdo em grandes empresas de mídia e corporações. Minha trajetória é marcada pela capacidade de adaptação, desde a cobertura de pautas internacionais na Europa e Antártica até a liderança na transformação digital de um dos maiores grupos de comunicação do Brasil.</p>
+                    <p>Atualmente, canalizo minha energia e conhecimento para o campo do impacto social, atuando como Catalisador do <a href="https://www.dropdeadgenerous.org/" target="_blank" class="text-teal-600 font-semibold hover:underline">Drop Dead Generous</a> em Porto Alegre. Neste experimento social de generosidade, meu papel é identificar e financiar diretamente indivíduos com ideias brilhantes, promovendo mudanças positivas na comunidade. Essa nova fase reflete meu compromisso em usar a comunicação como uma ferramenta para construir pontes e gerar valor real para a sociedade, unindo propósito e ação.</p>
+                </div>
+            </section>
+
+            <section id="carreira" class="content-section">
+                 <h2 class="text-3xl font-bold text-zinc-900 mb-6">Trajetória Profissional</h2>
+                <div class="md:flex">
+                    <div class="md:w-1/3 mb-8 md:mb-0 md:pr-8">
+                        <ul id="timeline-nav" class="space-y-4">
+                            <li class="timeline-item cursor-pointer active" data-job="ddg">
+                                <div class="flex items-center">
+                                    <div class="timeline-dot w-4 h-4 rounded-full bg-zinc-300 transition-all duration-300 mr-4"></div>
+                                    <div>
+                                        <h3 class="font-bold text-lg timeline-title transition-colors">Drop Dead Generous</h3>
+                                        <p class="text-sm text-zinc-500">2024 - Presente</p>
+                                    </div>
+                                </div>
+                            </li>
+                             <li class="timeline-item cursor-pointer" data-job="coletivo">
+                                <div class="flex items-center">
+                                    <div class="timeline-dot w-4 h-4 rounded-full bg-zinc-300 transition-all duration-300 mr-4"></div>
+                                    <div>
+                                        <h3 class="font-bold text-lg timeline-title transition-colors">Coletivo Autônomo</h3>
+                                        <p class="text-sm text-zinc-500">2024</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="timeline-item cursor-pointer" data-job="zurich">
+                                <div class="flex items-center">
+                                    <div class="timeline-dot w-4 h-4 rounded-full bg-zinc-300 transition-all duration-300 mr-4"></div>
+                                    <div>
+                                        <h3 class="font-bold text-lg timeline-title transition-colors">Zurich Airport Brasil</h3>
+                                        <p class="text-sm text-zinc-500">2022 - 2023</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="timeline-item cursor-pointer" data-job="nsc">
+                                <div class="flex items-center">
+                                    <div class="timeline-dot w-4 h-4 rounded-full bg-zinc-300 transition-all duration-300 mr-4"></div>
+                                    <div>
+                                        <h3 class="font-bold text-lg timeline-title transition-colors">NSC Comunicação</h3>
+                                        <p class="text-sm text-zinc-500">2016 - 2018</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="timeline-item cursor-pointer" data-job="politica">
+                                <div class="flex items-center">
+                                    <div class="timeline-dot w-4 h-4 rounded-full bg-zinc-300 transition-all duration-300 mr-4"></div>
+                                    <div>
+                                        <h3 class="font-bold text-lg timeline-title transition-colors">Comunicação Política</h3>
+                                        <p class="text-sm text-zinc-500">2010 - 2014</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="timeline-item cursor-pointer" data-job="elmundo">
+                                <div class="flex items-center">
+                                    <div class="timeline-dot w-4 h-4 rounded-full bg-zinc-300 transition-all duration-300 mr-4"></div>
+                                    <div>
+                                        <h3 class="font-bold text-lg timeline-title transition-colors">El Mundo (Espanha)</h3>
+                                        <p class="text-sm text-zinc-500">2008</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="md:w-2/3 bg-white p-6 rounded-lg shadow-sm">
+                        <div id="job-details">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="portfolio" class="content-section">
+                <h2 class="text-3xl font-bold text-zinc-900 mb-6">Portfólio & Reconhecimento</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <a href="https://www.dropdeadgenerous.org/blog/marcelo-f" target="_blank" class="portfolio-card block bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="font-bold text-lg text-teal-600">Drop Dead Generous</h3>
+                        <p class="text-zinc-600 mt-1">Artigo sobre meu trabalho com as irmãs enxadristas de Porto Alegre.</p>
+                    </a>
+                    
+                    <a href="https://www.instagram.com/stories/highlights/18356799247181192/" target="_blank" class="portfolio-card block bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="font-bold text-lg text-teal-600">DDG em Porto Alegre</h3>
+                        <p class="text-zinc-600 mt-1">Resumo da evolução do projeto na cidade ao longo de 2025.</p>
+                    </a>
+
+                    <a href="https://www.instagram.com/stories/highlights/18032448692085470/" target="_blank" class="portfolio-card block bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="font-bold text-lg text-teal-600">Cobertura Enchentes RS</h3>
+                        <p class="text-zinc-600 mt-1">Amostra da produção de conteúdo durante a crise no RS em 2024.</p>
+                    </a>
+                    
+                    <a href="https://www1.folha.uol.com.br/opiniao/2023/08/a-urgencia-de-iniciativas-alem-da-educacao-midiatica.shtml" target="_blank" class="portfolio-card block bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="font-bold text-lg text-teal-600">Artigo na Folha de S.Paulo</h3>
+                        <p class="text-zinc-600 mt-1">Opinião sobre educação midiática (acesso para assinantes).</p>
+                    </a>
+                    
+                    <a href="https://nsc.com.br/imprensa/esta-no-ar-o-nsc-total-novo-portal-catarinense-de-noticias/" target="_blank" class="portfolio-card block bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="font-bold text-lg text-teal-600">Lançamento do NSC Total</h3>
+                        <p class="text-zinc-600 mt-1">Notícia sobre a migração de plataforma que liderei.</p>
+                    </a>
+
+                    <a href="https://en.sipiapa.org/notas/1122042-iapa-announces-winners-of-the-2005-awards" target="_blank" class="portfolio-card block bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="font-bold text-lg text-teal-600">Prêmio SIP/IAPA</h3>
+                        <p class="text-zinc-600 mt-1">Reconhecimento internacional por reportagem investigativa.</p>
+                    </a>
+                    
+                     <a href="https://youtu.be/VCKzDunlRwc" target="_blank" class="portfolio-card block bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="font-bold text-lg text-teal-600">Reportagem na Antártica</h3>
+                        <p class="text-zinc-600 mt-1">Viagem com Amyr Klink para a RBS TV em 2007.</p>
+                    </a>
+                    
+                     <a href="https://www.casareal.es/ES/Actividades/Paginas/actividades_actividades_detalle.aspx?data=7368" target="_blank" class="portfolio-card block bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="font-bold text-lg text-teal-600">Menção - Casa Real da Espanha</h3>
+                        <p class="text-zinc-600 mt-1">Citação oficial por matéria publicada no jornal El Mundo.</p>
+                    </a>
+                    
+                     <a href="https://www.portaldosjornalistas.com.br/ranking-premiados-jornalistas-da-historia-2024-nacional/" target="_blank" class="portfolio-card block bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="font-bold text-lg text-teal-600">Ranking Jornalistas Premiados</h3>
+                        <p class="text-zinc-600 mt-1">Listado entre os jornalistas mais premiados do Brasil.</p>
+                    </a>
+                </div>
+            </section>
+
+            <section id="habilidades" class="content-section">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div>
+                        <h2 class="text-3xl font-bold text-zinc-900 mb-6">Habilidades</h2>
+                        <div class="space-y-5">
+                            <div>
+                                <h3 class="font-semibold mb-1">Comunicação Estratégica</h3>
+                                <div class="w-full bg-zinc-200 rounded-full h-2.5">
+                                    <div class="bg-teal-600 h-2.5 rounded-full" style="width: 95%"></div>
+                                </div>
+                            </div>
+                             <div>
+                                <h3 class="font-semibold mb-1">Gestão de Projetos e Crises</h3>
+                                <div class="w-full bg-zinc-200 rounded-full h-2.5">
+                                    <div class="bg-teal-600 h-2.5 rounded-full" style="width: 90%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-1">Liderança de Equipes</h3>
+                                <div class="w-full bg-zinc-200 rounded-full h-2.5">
+                                    <div class="bg-teal-600 h-2.5 rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                             <div>
+                                <h3 class="font-semibold mb-1">Jornalismo Digital e Paywall</h3>
+                                <div class="w-full bg-zinc-200 rounded-full h-2.5">
+                                    <div class="bg-teal-600 h-2.5 rounded-full" style="width: 95%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-1">Produção de Conteúdo Multiplataforma</h3>
+                                <div class="w-full bg-zinc-200 rounded-full h-2.5">
+                                    <div class="bg-teal-600 h-2.5 rounded-full" style="width: 90%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-bold text-zinc-900 mb-6">Formação & Idiomas</h2>
+                        <div class="bg-white p-6 rounded-lg shadow-sm mb-6">
+                            <h3 class="font-bold text-lg">Master em Jornalismo Digital</h3>
+                            <p class="text-zinc-600">Instituto de Ciências Sociais & Universidad de Navarra, 2011</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-sm mb-6">
+                            <h3 class="font-bold text-lg">Bacharelado em Jornalismo</h3>
+                            <p class="text-zinc-600">Pontifícia Universidade Católica do Rio Grande do Sul (PUC-RS), 2003</p>
+                        </div>
+                        <div>
+                             <h3 class="font-semibold mb-2 text-lg">Idiomas</h3>
+                             <p><strong>Espanhol:</strong> Fluente (Diploma DELE Nível Superior)</p>
+                             <p><strong>Inglês:</strong> Avançado (Profissional)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            const jobDetailsContainer = document.getElementById('job-details');
+
+            const jobData = {
+                ddg: {
+                    title: 'Catalisador de Impacto Social',
+                    company: 'Drop Dead Generous',
+                    period: '2024 - Presente',
+                    description: 'Atuo como um catalisador local para um experimento social de generosidade global. Meu papel é identificar indivíduos com ideias de alto impacto para a comunidade e fornecer financiamento direto e rápido para que possam colocar suas iniciativas em prática, promovendo uma cultura de confiança e solidariedade.',
+                    tasks: [
+                        'Prospecção e seleção de projetos e indivíduos em Porto Alegre.',
+                        'Produção de conteúdo (vídeos, textos) para dar visibilidade às histórias.',
+                        'Gestão do relacionamento com os beneficiários e a rede de apoio.',
+                        'Articulação de parcerias e conexões para potencializar as ideias.'
+                    ]
+                },
+                coletivo: {
+                    title: 'Comunicação e Articulação',
+                    company: 'Coletivo Autônomo Morro da Cruz',
+                    period: '2024',
+                    description: 'Atuação remunerada e pontual no desenvolvimento de estratégias de comunicação para um coletivo com foco em educação e cultura na comunidade do Morro da Cruz.',
+                    tasks: [
+                        'Planejamento de comunicação para projetos específicos.',
+                        'Articulação com educadores e parceiros.',
+                        'Apoio na captação de recursos e visibilidade para as ações.'
+                    ]
+                },
+                zurich: {
+                    title: 'Coordenador de Comunicação',
+                    company: 'Zurich Airport Brasil',
+                    period: '2022 - 2023',
+                    description: 'Liderei a estratégia de comunicação para a concessionária que administra os aeroportos de Florianópolis, Macaé e Vitória, reportando-me diretamente ao C-level.',
+                    tasks: [
+                        'Expansão e fortalecimento do relacionamento com a mídia nacional.',
+                        'Reformulação de processos internos de comunicação para aumentar a eficiência.',
+                        'Gerenciamento de crises e comunicação institucional.',
+                        'Coordenação de campanhas e eventos para os aeroportos.'
+                    ]
+                },
+                nsc: {
+                    title: 'Gerente Digital e Colunista',
+                    company: 'NSC Comunicação (Afiliada Globo em SC)',
+                    period: '2016 - 2018',
+                    description: 'Como um dos três principais líderes de jornalismo da empresa, fui responsável por toda a estratégia e operação digital, além de escrever uma coluna diária de duas páginas no jornal impresso.',
+                    tasks: [
+                        'Liderei a complexa migração da plataforma clicRBS para o novo portal NSC Total, sem perda de audiência.',
+                        'Implementei com sucesso a estratégia de paywall poroso, focando na receita de assinantes.',
+                        'Integrei as redações do jornal impresso e digital, quebrando silos e otimizando processos.',
+                        'Minha coluna diária tornou-se o espaço mais lido e comentado nos meios catarinenses.'
+                    ]
+                },
+                politica: {
+                    title: 'Consultor de Comunicação Política',
+                    company: 'Assembleia Legislativa e Campanhas',
+                    period: '2010 - 2014',
+                    description: 'Atuei na concepção e execução de estratégias de comunicação para mandato parlamentar na Assembleia Legislativa de Santa Catarina e em campanhas eleitorais.',
+                    tasks: [
+                        'Planejamento estratégico de comunicação e posicionamento de imagem.',
+                        'Gestão de redes sociais e relacionamento com a imprensa.',
+                        'Produção de conteúdo para diferentes plataformas.',
+                        'Análise de cenários e gerenciamento de crises.'
+                    ]
+                },
+                elmundo: {
+                    title: 'Jornalista Convidado',
+                    company: 'El Mundo (Madri, Espanha)',
+                    period: '2008',
+                    description: 'Atuei como jornalista na redação de um dos maiores jornais da Espanha, produzindo reportagens em espanhol para o público local.',
+                    tasks: [
+                        'Cobertura de pautas de política, cultura e sociedade espanhola.',
+                        'Redação e publicação de matérias para o jornal impresso e online.',
+                        'Adaptação a uma nova cultura e ambiente de redação internacional.'
+                    ]
+                }
+            };
+            
+            function updateJobDetails(jobId) {
+                const job = jobData[jobId];
+                if (!job) return;
+
+                let tasksHtml = job.tasks.map(task => `<li class="flex"><span class="text-teal-500 mr-2">✔</span>${task}</li>`).join('');
+
+                jobDetailsContainer.innerHTML = `
+                    <h3 class="text-2xl font-bold text-zinc-900">${job.title}</h3>
+                    <p class="text-lg font-semibold text-teal-600 mb-1">${job.company}</p>
+                    <p class="text-sm text-zinc-500 mb-4">${job.period}</p>
+                    <p class="text-zinc-700 mb-4">${job.description}</p>
+                    <ul class="space-y-2 text-zinc-700">${tasksHtml}</ul>
+                `;
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('data-target');
+
+                    navLinks.forEach(item => item.classList.remove('active'));
+                    link.classList.add('active');
+
+                    contentSections.forEach(section => {
+                        if (section.id === targetId) {
+                            section.classList.add('active');
+                        } else {
+                            section.classList.remove('active');
+                        }
+                    });
+                });
+            });
+
+            timelineItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const jobId = item.getAttribute('data-job');
+                    
+                    timelineItems.forEach(el => el.classList.remove('active'));
+                    item.classList.add('active');
+                    
+                    updateJobDetails(jobId);
+                });
+            });
+            
+            updateJobDetails('ddg');
+        });
+    </script>
+</body>
+</html>
